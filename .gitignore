@@ -1,0 +1,27 @@
+# Build directories
+/build/
+/build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Local Claude Code settings
+/.claude/
+
+# IDE / editor files
+/.vs/
+/.vscode/
+/.idea/
+/.cache/
+
+# Compiled binaries & artifacts
+*.obj
+*.o
+*.pdb
+*.ilk
+*.lib
+*.a
+*.dll
+*.so
+*.dylib
+*.exe

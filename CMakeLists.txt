@@ -24,6 +24,9 @@ add_library(melosyne_format STATIC
     src/miir/validation.cpp
     src/miir/reader.cpp
     src/miir/writer.cpp
+    src/mmir/validation.cpp
+    src/mmir/reader.cpp
+    src/mmir/writer.cpp
 )
 
 add_library(Melosyne::Format ALIAS melosyne_format)
@@ -118,6 +121,36 @@ if(MELOSYNE_FORMAT_BUILD_TESTS)
         add_test(
             NAME melosyne_format.image_synthesis_roundtrip
             COMMAND melosyne_format_image_synthesis_roundtrip_test
+        )
+
+        add_executable(melosyne_format_mmir_test
+            tests/mmir_format_test.cpp
+        )
+        target_link_libraries(melosyne_format_mmir_test PRIVATE Melosyne::Format)
+        if(MSVC)
+            target_compile_options(melosyne_format_mmir_test PRIVATE /W4 /WX /permissive-)
+        else()
+            target_compile_options(melosyne_format_mmir_test PRIVATE -Wall -Wextra -Wpedantic -Werror)
+        endif()
+
+        add_test(
+            NAME melosyne_format.mmir_format
+            COMMAND melosyne_format_mmir_test
+        )
+
+        add_executable(melosyne_format_sprite_anim_synthesis_roundtrip_test
+            tests/sprite_anim_synthesis_roundtrip_test.cpp
+        )
+        target_link_libraries(melosyne_format_sprite_anim_synthesis_roundtrip_test PRIVATE Melosyne::Format)
+        if(MSVC)
+            target_compile_options(melosyne_format_sprite_anim_synthesis_roundtrip_test PRIVATE /W4 /WX /permissive-)
+        else()
+            target_compile_options(melosyne_format_sprite_anim_synthesis_roundtrip_test PRIVATE -Wall -Wextra -Wpedantic -Werror)
+        endif()
+
+        add_test(
+            NAME melosyne_format.sprite_anim_synthesis_roundtrip
+            COMMAND melosyne_format_sprite_anim_synthesis_roundtrip_test
         )
     endif()
 endif()
